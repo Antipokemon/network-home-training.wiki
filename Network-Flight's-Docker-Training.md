@@ -31,8 +31,8 @@ Examples:
 `docker pull docker.elastic.co/kibana/kibana:7.10.0` \
 `docker pull -q docker.elastic.co/kibana/kibana:7.10.0` \
 \
-![docker_pull](../../raw/branch/master/.assets/docker_pull.png)
-![docker_pull_-q](../../raw/branch/master/.assets/docker_pull_-q.png)
+![docker_pull](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_pull.png)
+![docker_pull_-q](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_pull_-q.png)
 
 
 2. **docker images** - List images \
@@ -47,8 +47,8 @@ Examples: \
 `docker images` \
 `docker images -a - This will list all docker images on the system.` \
 \
-![docker_images](../../raw/branch/master/.assets/docker_images.png)
-![docker_images_-a](../../raw/branch/master/.assets/docker_images_-a.png)
+![docker_images](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_images.png)
+![docker_images_-a](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_images_-a.png)
 
 3. **docker run** - Run a command in a new container \
 https://docs.docker.com/engine/reference/commandline/run/ \
@@ -73,7 +73,7 @@ Examples: \
 `docker run IMAGE [COMMAND]` \
 `docker run [OPTIONS] moloch:latest    –  didn't include the options here as it is long. Shown in example below.` \
 \
-![docker_run](../../raw/branch/master/.assets/docker_run.png)
+![docker_run](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_run.png)
 \
 Wow, that **docker run** command looks long and I would not want to type all that every time I use it or have to save it and hope to remember where I saved this command. Don't fret, there is an easy way to start and stop docker containers with all these options without having to remember what options you want. This will be covered later with docker-compose.
 
@@ -90,7 +90,7 @@ Examples: \
 `docker ps -a` \
 The first command will list all containers with the running status. The second command will list all containers regardless of status. \
 \
-![docker_ps](../../raw/branch/master/.assets/docker_ps.jpg)
+![docker_ps](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_ps.jpg)
 
 5. **docker exec** - Run a command in a running container \
 https://docs.docker.com/engine/reference/commandline/exec/ \
@@ -109,7 +109,7 @@ Examples: \
 \
 **Note:** You can use either the Container ID or Container Name in the CONTAINER part of this command. If using the container ID, it only needs to be significant enough to delineate it from the other images - example in red.\
 \
-![docker_exec](../../raw/branch/master/.assets/docker_exec.png)
+![docker_exec](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_exec.png)
 
 6. **docker cp** - Copy files/folders between a container and the local filesystem \
 https://docs.docker.com/engine/reference/commandline/cp/ \
@@ -122,7 +122,7 @@ Examples: \
 \
 Note: You can use either the Container ID or Container Name in the CONTAINER part of this command.\
 \
-![docker_cp](../../raw/branch/master/.assets/docker_cp.png)
+![docker_cp](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_cp.png)
 
 7. **docker kill** - Kill one or more running containers \
 https://docs.docker.com/engine/reference/commandline/kill/ \
@@ -133,7 +133,7 @@ Examples: \
 `docker kill CONTAINER [CONTAINER...]` \
 `docker kill moloch` \
 \
-![docker_kill](../../raw/branch/master/.assets/docker_kill.png)
+![docker_kill](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_kill.png)
 
 8. **docker rm** - Remove one or more containers \
 https://docs.docker.com/engine/reference/commandline/rm/ \
@@ -142,7 +142,7 @@ Examples: \
 `docker rm CONTAINER [CONTAINER...]` \
 `docker rm moloch` \
 \
-![docker_rm](../../raw/branch/master/.assets/docker_rm.png)
+![docker_rm](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_rm.png)
 
 9. **docker rmi** - Remove one or more images \
 https://docs.docker.com/engine/reference/commandline/rmi/ \
@@ -153,7 +153,7 @@ Examples: \
 `docker rmi docker.elastic.co/kibana/kibana:7.10.0` \
 This will remove the container image docker.elastic.co/kibana/kibana with tag 7.10.0. if no tag is specified, it assumes the tag latest. \
 \
-![docker_rmi](../../raw/branch/master/.assets/docker_rmi.png)
+![docker_rmi](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_rmi.png)
 
 10. **docker save** - Save one or more images to a tar archive (streamed to STDOUT by default). \
 https://docs.docker.com/engine/reference/commandline/save/ \
@@ -169,7 +169,7 @@ Examples: \
 `docker save -o moloch.tar moloch:latest` \
 **Note:** As docker save will output to STDOUT you can use either -o or > to specify where to write to. The two examples above perform the same task.\
 \
-![docker_save](../../raw/branch/master/.assets/docker_save.png)
+![docker_save](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_save.png)
 
 11. **docker load** - Load an image from a tar archive or STDIN \
 https://docs.docker.com/engine/reference/commandline/load/ \
@@ -186,7 +186,7 @@ Examples: \
 `docker load -i moloch.tar` \
 **Note:** As docker load reads from STDIN, you can use either -i or < to specify what image to load. The two examples above perform the same task.\
 \
-![docker_load](../../raw/branch/master/.assets/docker_load.png)
+![docker_load](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_load.png)
 
 12. **docker restart** - Restart one or more containers \
 https://docs.docker.com/engine/reference/commandline/restart/ \
@@ -195,7 +195,7 @@ Examples: \
 `docker restart CONTAINER [CONTAINER...]` \
 `docker restart moloch` \
 \
-![docker_restart](../../raw/branch/master/.assets/docker_restart.png)
+![docker_restart](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_restart.png)
 
 13. **docker network** - Manage networks \
 https://docs.docker.com/engine/reference/commandline/network/ \
@@ -207,7 +207,7 @@ Examples: \
 `docker network list - Lists all networks of docker.` \
 `docker network inspect host - Inspects the "host" network in docker.` \
 \
-![docker_network](../../raw/branch/master/.assets/docker_network.png) \
+![docker_network](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_network.png) \
 **Note:** as this is a host network, it is using the host ip. If this were another type it would show an ip in the IPv4Address section. \
 \
 Docker’s networking subsystem is pluggable, using drivers. Several drivers exist by default, and provide core networking functionality:
@@ -234,7 +234,7 @@ Examples: \
 `docker build [OPTIONS] PATH` \
 `docker build -qt moloch:latest ./moloch` \
 \
-![docker_build](../../raw/branch/master/.assets/docker_build.png) \
+![docker_build](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_build.png) \
 Notice how there are two additional images instead of just one? This is because the image we built uses the centOS 7 image as its base to build off of. Therefore, it pulled the centos:7 image, built our image into it and saved it as moloch:latest. \
 \
 15. **docker logs** - Fetch the logs of a container \
@@ -254,7 +254,7 @@ Examples: \
 \
 **Note**: You can use either the Container ID or Container Name in the CONTAINER part of this command. If using the container ID, it only needs to be significant enough to delineate it from the other images as shown in docker exec image.\
 \
-![docker_logs](../../raw/branch/master/.assets/docker_logs.png)
+![docker_logs](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker_logs.png)
 ---
 # Docker-Compose
 https://docs.docker.com/compose/
@@ -645,7 +645,7 @@ Examples: \
 `docker-compose pull elastic - pulls only the image associated to the elastic "service key"` \
 **Note:** It references the service key associated to the service you are running. The actual image pulled is listed in the `image: <image>` field under the "service key". \
 \
-![docker-compose_pull.png](../../raw/branch/master/.assets/docker-compose_pull.png)
+![docker-compose_pull.png](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker-compose_pull.png)
 
 2. **docker-compose build** - Services are built once and then tagged. If the Compose file specifies an image name, the image is tagged with that name, substituting any variables beforehand. \
 https://docs.docker.com/compose/reference/build/ \
@@ -660,7 +660,7 @@ Examples: \
 `docker-compose build - builds all images with the build context in the docker-compose` \
 `docker-compose build -q arkime - quietly builds the arkime image as long as it has build context` \
 \
-![docker-compose_build.png](../../raw/branch/master/.assets/docker-compose_build.png)
+![docker-compose_build.png](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker-compose_build.png)
 
 3. **docker-compose up** - Builds, (re)creates, starts, and attaches to containers for a service. This command will do a docker-compose pull, docker-compose build and start the container. \
 https://docs.docker.com/compose/reference/up/ \
@@ -676,7 +676,7 @@ Examples: \
 `docker-compose up -d` \
 Note: If --detach, -d is not used, it will occupy the terminal and stop if closed or ctrl+c is hit. \
 \
-![docker-compose_up.png](../../raw/branch/master/.assets/docker-compose_up.png)
+![docker-compose_up.png](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker-compose_up.png)
 
 4. **docker-compose restart** - Restarts all stopped and running services. \
 https://docs.docker.com/compose/reference/restart/ \
@@ -687,7 +687,7 @@ Examples: \
 `docker-compose restart kibana` \
 **Note:** This is useful if you made a change to a config file for a service and NOT the docker-compose.yml. Can restart one, multiple, all services.\
 \
-![docker-compose_restart.png](../../raw/branch/master/.assets/docker-compose_restart.png)
+![docker-compose_restart.png](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker-compose_restart.png)
 
 5. **docker-compose logs** - Displays log output from services. \
 https://docs.docker.com/compose/reference/logs/ \
@@ -703,7 +703,7 @@ Examples: \
 `docker-compose logs -f arkime - shows all logs from the image started under the arkime "service key"` \
 \
 This is output from docker-compose logs -f \
-![docker-compose_logs_-f.png](../../raw/branch/master/.assets/docker-compose_logs_-f.png)
+![docker-compose_logs_-f.png](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker-compose_logs_-f.png)
 
 6. **docker-compose down** - Stops containers and removes containers, networks, volumes, and images created by up. \
 https://docs.docker.com/compose/reference/down/ \
@@ -721,7 +721,7 @@ Common switches with **docker-compose down**: \
 \
 Example: \
 `docker-compose down [OPTIONS]` \
-![docker-compose_down.png](../../raw/branch/master/.assets/docker-compose_down.png) \
+![docker-compose_down.png](https://github.com/Antipokemon/network-home-training/blob/main/.assets/docker-compose_down.png) \
 This is similar to doing a docker kill and docker rm command. This will also handle the containers that have stopped or exited as well.
 
 
