@@ -729,3 +729,156 @@ This is similar to doing a docker kill and docker rm command. This will also han
 **Final Thoughts**
 
 Docker-compose gives you a way to cleanly start multiple containers in a way that you may need. Even if there were only one container being started, it still has merit to being used over docker run. One issue not previously mentioned is with volumes. In a docker run command you can't dictate each individual volumes container access. That is, you can't say one volume has read/write access and another has read-only access. This would have to be done outside of the docker run command and attached to the running docker container. This example is not included as it is tedious and docker-compose covers how to do it.
+---
+# Dockerfiles
+https://docs.docker.com/engine/reference/builder/
+
+Docker can build images automatically by reading the instructions from a Dockerfile. A Dockerfile is a text document that contains all the commands a user could call on the command line to assemble an image. Using docker build users can create an automated build that executes several command-line instructions in succession.
+
+For a Dockerfile, you can think if it as a script to perform specific tasks. A lot of it will look like a bash script in this example, as we are using a base centos 7 image. Many base images are available from Python, Ubuntu, and CentOS to even Windows based images. Commands will differ in that not all are like using a linux cli. Since we are using a linux base image, these commands and what is going on should be pretty straight forward.
+
+For this section, Moloch's Dockerfile will be covered as the Dockerfiles associated to this training are the subject of focus and Suricata was not implemented at the time of this document being created.
+
+Docker runs instructions in a Dockerfile in order. A Dockerfile must begin with a `FROM` instruction. This may be after parser directives, comments, and globally scoped ARGs. The `FROM` instruction specifies the Parent Image from which you are building. `FROM` may only be preceded by one or more ARG instructions, which declare arguments that are used in FROM lines in the Dockerfile.
+
+## Dockerfile - Arkime
+```dockerfile
+FROM ubuntu:20.04
+
+RUN apt update -y && \
+    apt install -y gcc vim python3 python3-pip curl jq && pip3 install yq
+
+RUN export VERSION=$(curl https://s3.amazonaws.com/files.molo.ch/ | xq . | grep Key | awk -F '"' '{print $4}' | \
+    grep builds/ubuntu-20.04 | tail -1 | awk -F '/' '{print $3}') && \
+    curl -O https://s3.amazonaws.com/files.molo.ch/builds/ubuntu-20.04/$VERSION && \
+    apt install -y ./$VERSION && \
+    rm -f $VERSION
+
+    # Pull maxmind Geo info for countries
+RUN curl -L -o /tmp/GeoLite2-Country.tar.gz "https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-Country&license_key=GDqrbhx8P5vE&suffix=tar.gz" && \
+    # Pull maxmind Geo info for ASNs
+    curl -L -o /tmp/GeoLite2-ASN.tar.gz "https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-ASN&license_key=GDqrbhx8P5vE&suffix=tar.gz" && \
+    curl -L -o /data/moloch/etc/ipv4-address-space.csv "https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv" && \
+    curl -L -o /data/moloch/etc/oui.txt "https://raw.githubusercontent.com/wireshark/wireshark/master/manuf" && \
+    # Modify SMB parser to add additional fields from smb.lua
+    echo '    +arrayList(session.smb, "opcode", "OpCode", "smb.opcode")' >> /data/moloch/parsers/smb.detail.jade && \
+    echo '    +arrayList(session.smb, "cmd", "Command", "smb.cmd")' >> /data/moloch/parsers/smb.detail.jade && \
+    # Create file to test if it has been started before
+    echo "0" > /init.txt && \
+    # Create tags folder
+    mkdir /data/moloch/tags/
+
+RUN tar -ztf /tmp/GeoLite2-Country.tar.gz | grep mmdb | xargs -I X tar -Ozxf /tmp/GeoLite2-Country.tar.gz X >> /data/moloch/etc/GeoLite2-Country.mmdb && \
+    tar -ztf /tmp/GeoLite2-ASN.tar.gz | grep mmdb | xargs -I X tar -Ozxf /tmp/GeoLite2-ASN.tar.gz X >> /data/moloch/etc/GeoLite2-ASN.mmdb && \
+    rm -rf /tmp/GeoLite2-*
+
+# Copy lua script parsers
+COPY lua/dcerpc.lua /data/moloch/lua/dcerpc.lua
+COPY lua/smb.lua /data/moloch/lua/smb.lua
+COPY lua/entropy.lua /data/moloch/lua/entropy.lua
+
+# Copy wise dependencies
+# COPY wise/source.majestic.js /data/moloch/wiseService/source.majestic.js
+COPY wise/wiseService.ini /data/moloch/etc/wiseService.ini
+
+# Copy arkime's config file
+COPY config/config.ini /data/moloch/etc/config.ini
+
+# Copy start script to /data/startarkime.sh
+COPY entrypoint/startarkime.sh /data/startarkime.sh
+RUN chmod +x /data/startarkime.sh
+
+WORKDIR /data/moloch/viewer
+CMD /bin/bash
+
+# Runs this script upon start of container
+ENTRYPOINT ["/data/startarkime.sh"]
+```
+Line 1. - FROM ubuntu:20.04
+
+This tells docker to pull the base ubuntu:20.04 docker image and start performing the following tasks in the image as it runs.
+
+Line 3. - RUN
+
+This is exactly what it sounds like, this tells docker to run the following command or chain of commands. If anyone is unclear of what is going on with any of the commands, under this specific RUN statement, please raise any concerns.
+
+Line 6 - 10 - RUN
+
+This portion is to find the most current stable build of Arkime and install it.
+
+Line 13 - 28 - RUN
+
+This portion is to unpack the maxmind databases and put them in the location moloch requires.
+
+Line 31 - 33. - COPY
+
+This argument is telling docker to copy the specified items from the host into the container being built. The host directories are all relative to the Dockerfile.
+
+Line 44. - RUN chmod +x /data/startmoloch.sh
+
+This command is running against a file that was copied from the host into the container. This becomes useful for a script you want to endure doesn't run on your host, but gets changed within the container. This is being highlighted to show that as the file is copied into the container, it is now the owner of its own version of that file. Therefore, you can modify files within the container without affecting how they are outside of it.
+
+Line 46 - WORKDIR
+
+This specified the working directory of the container. If you docker exec into this container later as it is running, this is the directory in which you will be placed.
+
+Line 47. - CMD
+
+The CMD instruction has three forms:
+
+`CMD ["executable","param1","param2"] (exec form, this is the preferred form)`
+`CMD ["param1","param2"] (as default parameters to ENTRYPOINT)`
+`CMD command param1 param2 (shell form)`
+
+There can only be one CMD instruction in a Dockerfile. If you list more than one CMD then only the last CMD will take effect.
+
+The main purpose of a CMD is to provide defaults for an executing container. These defaults can include an executable, or they can omit the executable, in which case you must specify an ENTRYPOINT instruction as well.
+
+Line 50. - ENTRYPOINT
+
+ENTRYPOINT has two forms:
+1. The exec form, which is the preferred form:
+    * ENTRYPOINT ["executable", "param1", "param2"]
+2. The shell form:
+    * ENTRYPOINT command param1 param2
+
+An ENTRYPOINT allows you to configure a container that will run as an executable.
+
+In this Dockerfile, it is saying as soon as the container starts to run, execute the `startarkime.sh` script. This script and what it is doing can be found on the git for the course here: [startarkime.sh](/src/branch/master/arkime/entrypoint/startarkime.sh)
+```bash
+#!/bin/bash
+
+cp /data/moloch/etc/config.ini /data/moloch/etc/config.ini.new
+sed -i "s/interface=.*$/interface=$INTERFACE/g" /data/moloch/etc/config.ini.new
+cp -f /data/moloch/etc/config.ini.new /data/moloch/etc/config.ini
+
+# wait for Elasticsearch
+echo "Giving Elasticsearch time to start..."
+sleep 20
+
+if (($INIT==TRUE))
+then
+  # Initialize Elasticsearch for Arkime data.
+  echo "Initializing elasticsearch database."
+  echo INIT | /data/moloch/db/db.pl http://localhost:9200 init
+  /data/moloch/bin/moloch_add_user.sh admin "Admin User" password --admin
+fi
+
+# Start WISE service.
+echo "Starting WISE tagger."
+# This command seems to need to be run from the directory itself. During testing it wouldn't run properly unless you cd to the directory.
+/bin/bash -c 'cd /data/moloch/wiseService; /data/moloch/bin/node wiseService.js &'
+sleep 5
+
+if (($CAPTURE==TRUE))
+then
+  # Start Capture service
+  echo "Starting arkime-capture."
+  /bin/bash -c "/data/moloch/bin/moloch-capture -c /data/moloch/etc/config.ini --host $HOSTNAME >> /data/moloch/logs/capture.log 2>&1 &"
+fi
+
+# Start Viewer service.
+echo "Starting arkime-viewer."
+cd /data/moloch/viewer
+/bin/bash -c "/data/moloch/bin/node viewer.js -c /data/moloch/etc/config.ini >> /data/moloch/logs/viewer.log 2>&1"
+```
