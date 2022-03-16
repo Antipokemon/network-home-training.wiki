@@ -729,7 +729,9 @@ This is similar to doing a docker kill and docker rm command. This will also han
 **Final Thoughts**
 
 Docker-compose gives you a way to cleanly start multiple containers in a way that you may need. Even if there were only one container being started, it still has merit to being used over docker run. One issue not previously mentioned is with volumes. In a docker run command you can't dictate each individual volumes container access. That is, you can't say one volume has read/write access and another has read-only access. This would have to be done outside of the docker run command and attached to the running docker container. This example is not included as it is tedious and docker-compose covers how to do it.
+
 ---
+
 # Dockerfiles
 https://docs.docker.com/engine/reference/builder/
 
