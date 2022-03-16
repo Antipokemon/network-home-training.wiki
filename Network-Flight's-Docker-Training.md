@@ -1,5 +1,3 @@
-# Network Flight's Docker Training
-
 **Note:** While the name Moloch has changed to Arkime, it does not affect the intent of this material. However, in the docker-compose and dockerfile sections, it is updated to Arkime.
 
 # Docker
